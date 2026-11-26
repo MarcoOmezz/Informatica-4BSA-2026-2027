@@ -1,7 +1,47 @@
 import tkinter as tk
 
+numero1 = 0
+numero2 = 0
+operazione = ""
+
 def scriviNumero(n):
-    display.config(text=f"{n}")
+
+    testoAttuale = display.cget("text") #prendo il valore di text della label
+
+    if testoAttuale == "0":
+        testoAttuale = str(n)
+    else:
+        testoAttuale = testoAttuale + str(n)
+
+    display.config(text=testoAttuale)
+
+def cancellaUltimoValore():
+    testoAttuale = display.cget("text")
+    testoNuovo = ""
+    if len(testoAttuale) > 1:
+        testoNuovo = testoAttuale[0:len(testoAttuale)-1]
+    else:
+        testoNuovo = "0"
+    display.config(text=testoNuovo)
+
+def operazione(op: str):
+    global numero1, numero2, operazione
+    testoAttuale = display.cget("text")
+    numero1 = float(testoAttuale)
+    operazione = op
+
+    #aggiorno l'interfaccia
+    display.config(text="0")
+
+def calcolaRisultato():
+    global numero1, numero2, operazione
+    numero2 = float(display.cget("text"))
+    risultato = ""
+    if operazione == "+":
+        risultato = str(numero1 + numero2)
+
+    display.config(text="R: "+risultato)
+
 
 root = tk.Tk()
 root.geometry("500x600")
@@ -14,7 +54,10 @@ frame_pulsanti = tk.Frame(root, bg="lightgrey")
 frame_pulsanti.pack()
 
 display = tk.Label(frame_display, text="0", font=("Arial", 16))
-display.pack(padx=10, pady=10, ipadx=10, ipady=10)
+display.grid(row=0, column=0, padx=10, pady=10, ipadx=10, ipady=10)
+
+cancella = tk.Button(frame_display, text="<", font=("Arial", 12), command=cancellaUltimoValore)
+cancella.grid(row=0, column=1, padx=10, pady=10, ipadx=10, ipady=10)
 
 
 #creo la griglia di numeri e simboli
@@ -29,13 +72,13 @@ for i in range(0, 3):
 virgola = tk.Button(frame_pulsanti, text=",")
 virgola.grid(row=3, column=0, padx=5, pady=5, ipadx=10, ipady=10)
 
-zero = tk.Button(frame_pulsanti, text="0")
+zero = tk.Button(frame_pulsanti, text="0", command=lambda : scriviNumero(0))
 zero.grid(row=3, column=1, padx=5, pady=5, ipadx=10, ipady=10)
 
-uguale = tk.Button(frame_pulsanti, text="=")
+uguale = tk.Button(frame_pulsanti, text="=", command=calcolaRisultato)
 uguale.grid(row=3, column=2, padx=5, pady=5, ipadx=10, ipady=10)
 
-piu = tk.Button(frame_pulsanti, text="+")
+piu = tk.Button(frame_pulsanti, text="+", command=lambda: operazione("+"))
 piu.grid(row=0, column=3, padx=5, pady=5, ipadx=10, ipady=10)
 
 meno = tk.Button(frame_pulsanti, text="-")
